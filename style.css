@@ -1,0 +1,217 @@
+body {
+  background-color: black;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+.title {
+  margin: 20px;
+  font-size: 2rem;
+}
+
+/* Circle container rotates */
+.circle-container {
+  position: relative;
+  width: 500px;
+  height: 500px;
+  margin: 50px auto;
+  border-radius: 50%;
+  animation: rotate 20s linear infinite;
+}
+
+.pokemon {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  top: 50%;
+  left: 50%;
+  margin: -40px 0 0 -40px; /* center image */
+}
+
+.pokemon img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 3px solid white;
+  box-shadow: 0 0 10px white;
+  transition: 0.3s;
+}
+
+.pokemon img:hover {
+  transform: scale(1.2);
+}
+
+/* Position 12 pokemons in circle */
+.pokemon:nth-child(1) { transform: rotate(0deg) translate(250px) rotate(0deg); }
+.pokemon:nth-child(2) { transform: rotate(30deg) translate(250px) rotate(-30deg); }
+.pokemon:nth-child(3) { transform: rotate(60deg) translate(250px) rotate(-60deg); }
+.pokemon:nth-child(4) { transform: rotate(90deg) translate(250px) rotate(-90deg); }
+.pokemon:nth-child(5) { transform: rotate(120deg) translate(250px) rotate(-120deg); }
+.pokemon:nth-child(6) { transform: rotate(150deg) translate(250px) rotate(-150deg); }
+.pokemon:nth-child(7) { transform: rotate(180deg) translate(250px) rotate(-180deg); }
+.pokemon:nth-child(8) { transform: rotate(210deg) translate(250px) rotate(-210deg); }
+.pokemon:nth-child(9) { transform: rotate(240deg) translate(250px) rotate(-240deg); }
+.pokemon:nth-child(10){ transform: rotate(270deg) translate(250px) rotate(-270deg); }
+.pokemon:nth-child(11){ transform: rotate(300deg) translate(250px) rotate(-300deg); }
+.pokemon:nth-child(12){ transform: rotate(330deg) translate(250px) rotate(-330deg); }
+
+@keyframes rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Overlay Blur */
+.overlay-bg {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  backdrop-filter: blur(6px);
+  background: rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 900;
+  transition: opacity 0.4s ease;
+}
+
+/* Center Display Pop Animation */
+.center-display {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.5);
+  background: rgba(0, 0, 0, 0.85);
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 0 15px #fff3;
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.4s ease;
+  text-align: center;
+}
+
+.center-display img {
+  width: 250px;
+  height: auto;
+  border-radius: 15px;
+  margin-bottom: 10px;
+  animation: pop 0.4s ease;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.center-display .close {
+  display: block;
+  text-decoration: none;
+  font-size: 20px;
+  color: white;
+  margin-top: 10px;
+  background: #222;
+  padding: 6px 12px;
+  border-radius: 10px;
+}
+
+/* Show overlay and display on click using :target */
+#poke1:target ~ .overlay-bg,
+#poke2:target ~ .overlay-bg,
+#poke3:target ~ .overlay-bg,
+#poke4:target ~ .overlay-bg,
+#poke5:target ~ .overlay-bg,
+#poke6:target ~ .overlay-bg,
+#poke7:target ~ .overlay-bg,
+#poke8:target ~ .overlay-bg,
+#poke9:target ~ .overlay-bg,
+#poke10:target ~ .overlay-bg,
+#poke11:target ~ .overlay-bg,
+#poke12:target ~ .overlay-bg {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#poke1:target ~ #poke1-display,
+#poke2:target ~ #poke2-display,
+#poke3:target ~ #poke3-display,
+#poke4:target ~ #poke4-display,
+#poke5:target ~ #poke5-display,
+#poke6:target ~ #poke6-display,
+#poke7:target ~ #poke7-display,
+#poke8:target ~ #poke8-display,
+#poke9:target ~ #poke9-display,
+#poke10:target ~ #poke10-display,
+#poke11:target ~ #poke11-display,
+#poke12:target ~ #poke12-display {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+
+/* Tablets */
+@media (max-width: 768px) {
+  .circle-container {
+    width: 350px;
+    height: 350px;
+  }
+
+  .pokemon {
+    width: 60px;
+    height: 60px;
+    margin: -30px 0 0 -30px;
+  }
+
+  /* Move closer to center */
+  .pokemon:nth-child(1) { transform: rotate(0deg) translate(175px) rotate(0deg); }
+  .pokemon:nth-child(2) { transform: rotate(30deg) translate(175px) rotate(-30deg); }
+  .pokemon:nth-child(3) { transform: rotate(60deg) translate(175px) rotate(-60deg); }
+  .pokemon:nth-child(4) { transform: rotate(90deg) translate(175px) rotate(-90deg); }
+  .pokemon:nth-child(5) { transform: rotate(120deg) translate(175px) rotate(-120deg); }
+  .pokemon:nth-child(6) { transform: rotate(150deg) translate(175px) rotate(-150deg); }
+  .pokemon:nth-child(7) { transform: rotate(180deg) translate(175px) rotate(-180deg); }
+  .pokemon:nth-child(8) { transform: rotate(210deg) translate(175px) rotate(-210deg); }
+  .pokemon:nth-child(9) { transform: rotate(240deg) translate(175px) rotate(-240deg); }
+  .pokemon:nth-child(10){ transform: rotate(270deg) translate(175px) rotate(-270deg); }
+  .pokemon:nth-child(11){ transform: rotate(300deg) translate(175px) rotate(-300deg); }
+  .pokemon:nth-child(12){ transform: rotate(330deg) translate(175px) rotate(-330deg); }
+
+  .center-display img {
+    width: 180px;
+  }
+}
+
+/* Phones */
+@media (max-width: 480px) {
+  .circle-container {
+    width: 250px;
+    height: 250px;
+  }
+
+  .pokemon {
+    width: 45px;
+    height: 45px;
+    margin: -22.5px 0 0 -22.5px;
+  }
+
+  /* Move closer to center for phone */
+  .pokemon:nth-child(1) { transform: rotate(0deg) translate(125px) rotate(0deg); }
+  .pokemon:nth-child(2) { transform: rotate(30deg) translate(125px) rotate(-30deg); }
+  .pokemon:nth-child(3) { transform: rotate(60deg) translate(125px) rotate(-60deg); }
+  .pokemon:nth-child(4) { transform: rotate(90deg) translate(125px) rotate(-90deg); }
+  .pokemon:nth-child(5) { transform: rotate(120deg) translate(125px) rotate(-120deg); }
+  .pokemon:nth-child(6) { transform: rotate(150deg) translate(125px) rotate(-150deg); }
+  .pokemon:nth-child(7) { transform: rotate(180deg) translate(125px) rotate(-180deg); }
+  .pokemon:nth-child(8) { transform: rotate(210deg) translate(125px) rotate(-210deg); }
+  .pokemon:nth-child(9) { transform: rotate(240deg) translate(125px) rotate(-240deg); }
+  .pokemon:nth-child(10){ transform: rotate(270deg) translate(125px) rotate(-270deg); }
+  .pokemon:nth-child(11){ transform: rotate(300deg) translate(125px) rotate(-300deg); }
+  .pokemon:nth-child(12){ transform: rotate(330deg) translate(125px) rotate(-330deg); }
+
+  .center-display img {
+    width: 150px;
+  }
+}
+
